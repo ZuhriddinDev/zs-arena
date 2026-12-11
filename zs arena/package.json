@@ -1,0 +1,16 @@
+{
+  "name": "nexus-arena-pro",
+  "version": "2.0.0",
+  "description": "NEXUS ARENA PRO \u2014 ZS GAMES 3D MOBA (5v5 / 10v10 / 20v20) Render Multiplayer Server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
