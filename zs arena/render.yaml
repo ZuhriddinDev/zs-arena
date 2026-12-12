@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: nexus-arena-pro
+    name: zs-arena
     runtime: node
     plan: free
     buildCommand: npm install

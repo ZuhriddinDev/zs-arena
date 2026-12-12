@@ -1,10 +1,5 @@
-# NEXUS ARENA PRO — ZS GAMES
+# ZS ARENA — ZS GAMES
 
-3D Top-Down MOBA (Mobile Legends uslubida) • 24 ta qahramon • 5v5 / 10v10 / 20v20 katta zonalar • Render.com onlayn multiplayer.
+3D MOBA (1v1 / 5v5 / 10v10 / 20v20) • Render.com Real PvP Server.
 
-## Render.com ga joylash (1 daqiqa)
-1. Ushbu papkani GitHub repository'ga yuklang.
-2. Render.com -> **New +** -> **Web Service** -> repo'ni tanlang.
-3. Build Command: `npm install`
-4. Start Command: `npm start`
-5. Deploy bo'lgach, saytda **Xona ochish** tugmasini bosing va kodni do'stlaringizga yuboring!
+GitHub `zs arena` papkasiga yuklang -> Render avtomatik deploy qiladi.
