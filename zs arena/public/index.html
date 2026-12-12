@@ -372,6 +372,117 @@ a.zslink:hover{transform:translateY(-1px);filter:drop-shadow(0 0 12px rgba(79,21
 .pAct{width:100%;padding:11px;border-radius:11px;margin-top:8px;font-weight:900;font-size:13px;cursor:pointer;border:1px solid rgba(120,200,255,.4);background:rgba(255,255,255,.08);color:#fff}
 .pAct.pri{background:linear-gradient(135deg,#2fb4ff,#7a5cff);border-color:#fff}
 .pAct.dan{background:rgba(239,68,68,.22);border-color:#f87171;color:#fecaca}
+
+/* ==== ZS ARENA V7: AAA ENTRY + COMPACT NON-OVERLAPPING HUD + 1-TO-1 MLBB PHONE PAD ==== */
+#nxEntry{background-size:cover!important;animation:nxBgZoom 24s ease-in-out infinite alternate}
+@keyframes nxBgZoom{0%{background-size:100% auto}100%{background-size:108% auto}}
+.entBox.aaa{width:min(460px,92vw);padding:30px 28px 24px;border-radius:24px;background:linear-gradient(180deg,rgba(6,12,26,.82),rgba(4,9,20,.93));border:1px solid rgba(102,240,255,.38);box-shadow:0 24px 70px rgba(0,0,0,.78),0 0 40px rgba(56,189,248,.16);backdrop-filter:blur(14px)}
+.entTag{font-size:11px;font-weight:900;letter-spacing:.26em;color:#ffd866;margin-top:4px;text-shadow:0 0 14px rgba(255,216,102,.4)}
+.entPills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 18px}
+.entPills span{padding:5px 10px;border-radius:99px;background:rgba(16,32,62,.78);border:1px solid rgba(110,190,255,.28);color:#d7eeff;font-size:11px;font-weight:800;letter-spacing:.03em}
+.entJoin{display:flex;flex-direction:column;gap:10px}
+.entJoin input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;background:rgba(4,10,22,.88);border:1px solid rgba(110,190,255,.35);color:#fff;font-size:13px;font-weight:700;text-align:center;outline:none;transition:.16s}
+.entJoin input:focus{border-color:#66f0ff;box-shadow:0 0 0 3px rgba(102,240,255,.16)}
+.aaaPlayBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px 20px;border-radius:14px;border:none;background:linear-gradient(135deg,#00e5ff 0%,#2563eb 52%,#7c3aed 100%);color:#fff;font-size:16px;font-weight:950;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 30px rgba(37,99,235,.48),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .15s}
+.aaaPlayBtn:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 14px 36px rgba(0,229,255,.45)}
+.aaaPlayBtn:active{transform:scale(.98)}
+.entLink{background:none;border:none;color:#7fd8ff;text-decoration:underline;cursor:pointer;font-size:11px;padding:0}
+
+/* Compact, Non-Overlapping In-Game HUD (PC & Mobile AAA Polish) */
+#mm{width:128px!important;height:128px!important;border-width:1.5px!important;border-radius:10px!important}
+#mm canvas{width:128px!important;height:128px!important}
+#pingBar{top:142px!important;left:10px!important;gap:3px!important}
+.pbtn{width:28px!important;height:25px!important;font-size:12px!important;border-radius:7px!important}
+#cmdBar{top:172px!important;left:10px!important;gap:3px!important;max-width:154px!important}
+.cbtn{padding:3px 6px!important;font-size:9.5px!important;border-radius:6px!important}
+
+/* Compact Hero Panel (Left-Bottom on PC, Clean Compact on Mobile) */
+#heroPanel{padding:6px 8px!important;gap:7px!important;border-radius:12px!important;max-width:255px!important;background:rgba(7,13,26,.82)!important;border:1px solid rgba(110,190,255,.26)!important;backdrop-filter:blur(8px)}
+#hpAv{width:38px!important;height:38px!important;min-width:38px!important;border-radius:10px!important}
+#heroPanel .hpn{font-size:11.5px!important;margin-bottom:2px!important}
+#heroPanel .bar.hp{height:12px!important}
+#heroPanel .bar.mp{height:6px!important}
+#heroPanel .bar.xp{height:4px!important}
+#heroPanel #hpTxt{font-size:9.5px!important;line-height:12px!important}
+#heroPanel .hpg{font-size:10.5px!important;margin-top:2px!important}
+
+/* Relocate PASSIVE 0/3 & Perk Picker cleanly below Top Event Pill -> ZERO OVERLAP */
+#comboHud{top:74px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;padding:3px 10px!important;font-size:10px!important;z-index:14!important}
+#perkPick{top:104px!important;bottom:auto!important;left:50%!important;transform:translateX(-50%)!important;padding:6px 8px!important;gap:6px!important;z-index:22!important;max-width:94vw!important}
+.pcard{padding:6px 9px!important;min-width:110px!important}
+.pcard b{font-size:11px!important}
+.pcard small{font-size:9.5px!important}
+
+/* Mobile & Touch Responsive Compact HUD */
+body.touch #mm, @media (max-width:920px){
+  #mm{width:100px!important;height:100px!important}
+  #mm canvas{width:100px!important;height:100px!important}
+  #pingBar{top:112px!important;left:8px!important}
+  #cmdBar{top:140px!important;left:8px!important;max-width:136px!important}
+  body.touch #heroPanel{top:10px!important;left:114px!important;bottom:auto!important;max-width:185px!important;padding:4px 6px!important}
+  #hpAv{width:30px!important;height:30px!important;min-width:30px!important}
+  #comboHud{top:62px!important;font-size:9.5px!important}
+  #perkPick{top:88px!important}
+}
+
+/* Sharp Scannable QR Canvas */
+#qrCanvas{width:240px!important;height:240px!important;image-rendering:pixelated;border-radius:12px;border:4px solid #fff;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+
+/* 1-to-1 Mobile Legends / In-Game Identical Phone Gamepad UI */
+#phonePadUI{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:radial-gradient(circle at 50% 0%,#102242,#050a14 75%);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;overflow:hidden}
+#phonePadUI.show{display:flex}
+.padTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:rgba(4,10,22,.88);border-bottom:1px solid rgba(110,190,255,.22)}
+.padHeroInfo{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;max-width:310px}
+#padStatus{font-size:11px;font-weight:900;color:#66f0ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.padBars{display:flex;flex-direction:column;gap:3px}
+.pbar{position:relative;height:11px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.pbar.mp{height:5px}
+.pbar i{display:block;height:100%;transition:width .16s}
+.pbar.hp i{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.pbar.mp i{background:linear-gradient(90deg,#2563eb,#38bdf8)}
+.pbar span{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;font-weight:900;text-shadow:0 1px 2px #000}
+.padTopRight{display:flex;align-items:center;gap:6px}
+.padKda{padding:4px 8px;border-radius:8px;background:rgba(16,30,56,.85);border:1px solid rgba(110,190,255,.25);font-size:11px;font-weight:900;color:#ffd866}
+
+/* Live Perk Picker inside Phone Joystick */
+#padPerks{display:none;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;background:rgba(8,14,28,.94);border-bottom:1px solid #ffd866;z-index:10}
+#padPerks.show{display:flex}
+.ppHdr{font-size:10px;font-weight:900;color:#ffd866;letter-spacing:.12em}
+.ppRow{display:flex;gap:6px;width:100%;justify-content:center}
+.ppCard{flex:1;max-width:180px;padding:6px 8px;border-radius:10px;background:linear-gradient(180deg,#1b2c4e,#0e182d);border:1px solid #ffd866;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.ppCard b{font-size:11px;color:#ffd866}
+.ppCard small{font-size:9.5px;color:#cde8ff}
+
+.padMain{flex:1;display:flex;align-items:center;justify-content:space-between;padding:8px 18px 14px;position:relative}
+.padLeft{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;height:100%;gap:8px}
+.padQuickRow{display:flex;flex-wrap:wrap;gap:5px;max-width:240px}
+.gpPill{display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:9px;background:rgba(12,24,46,.88);border:1px solid rgba(110,190,255,.32);color:#d7eeff;font-size:10.5px;font-weight:800;cursor:pointer}
+.gpPill.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#09111f;border-color:#fde68a;box-shadow:0 0 14px rgba(245,158,11,.45)}
+.gpPill.on{background:#22c55e;color:#05140c;border-color:#86efac}
+#padStick{position:relative;width:146px;height:146px;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.16),rgba(10,20,40,.68));border:2px solid rgba(102,240,255,.45);box-shadow:inset 0 0 24px rgba(0,229,255,.15);margin:auto 0 6px 10px}
+#padKnob{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fe8ff,#2563eb);border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.55)}
+
+/* Exact MLBB Arc Layout on Right Side */
+.padRight{position:relative;width:270px;height:240px;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end}
+.padPass{position:absolute;top:0;right:6px;display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:rgba(10,20,40,.85);border:1px solid rgba(110,190,255,.3);font-size:10px;font-weight:900;color:#cde8ff}
+.pdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);display:inline-block}
+.pdot.on{background:#ffd866;box-shadow:0 0 8px #ffd866}
+.padArc{position:relative;width:260px;height:218px}
+.padArc .gpBtn{position:absolute;border-radius:50%;border:2px solid rgba(140,210,255,.55);background:radial-gradient(circle at 30% 25%,#1e3a6d,#0b1528);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.5);overflow:hidden;padding:0}
+.padArc .gpBtn:active{transform:scale(.92)}
+.padArc .gpBtn.oncd{opacity:.58;filter:saturate(.4)}
+.padArc .gpBtn .skNm{font-size:8.5px;font-weight:700;color:#bfe4ff;max-width:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.padArc .gpBtn .skCd{position:absolute;inset:0;background:rgba(4,9,20,.78);display:none;place-items:center;font-size:18px;font-weight:950;color:#ffd866}
+.padArc .gpBtn.atk{right:6px;bottom:6px;width:92px;height:92px;background:radial-gradient(circle at 30% 25%,#ff6b4a,#b91c1c);border-color:#fca5a5;box-shadow:0 0 24px rgba(239,68,68,.5)}
+.padArc .gpBtn.sk0{right:112px;bottom:14px;width:66px;height:66px;border-color:#38bdf8}
+.padArc .gpBtn.sk1{right:92px;bottom:92px;width:66px;height:66px;border-color:#a855f7}
+.padArc .gpBtn.sk2.ult{right:14px;bottom:116px;width:72px;height:72px;background:radial-gradient(circle at 30% 25%,#f59e0b,#b45309);border-color:#fde68a;box-shadow:0 0 18px rgba(245,158,11,.45)}
+.padArc .gpBtn.sm{width:48px;height:48px;font-size:10px}
+.padArc .gpBtn.sm small{font-size:9px;color:#9fd8ff;margin-top:-2px}
+.padArc .gpBtn.sm.rec{right:192px;bottom:8px;border-color:#60a5fa}
+.padArc .gpBtn.sm.rec.on{border-color:#ffd866;box-shadow:0 0 14px #ffd866}
+.padArc .gpBtn.sm.reg{right:186px;bottom:66px;border-color:#4ade80}
+
 </style>
 </head>
 <body>
@@ -4795,7 +4906,6 @@ return Ct.laneTexKeep=!0,a}var Yv;function zw(){return Yv||(Yv=Wm("#ff4fd8",99).
     <button class="pbtn" data-pi="3" title="Yordam (4)">🆘</button>
   </div>
   <div id="evPill">🌀 40s &bull; ⚡ 55s &bull; 🐉 75s</div>
-  <div id="pingFeed"></div>
   <div id="comboHud"><span class="cdots"><i class="cdot"></i><i class="cdot"></i><i class="cdot"></i></span><span class="clbl">PASSIVE 0/3</span></div>
   <div id="cmdBar">
     <button class="cbtn" data-cmd="attack">⚔️ Hujum</button>
@@ -4805,21 +4915,7 @@ return Ct.laneTexKeep=!0,a}var Yv;function zw(){return Yv||(Yv=Wm("#ff4fd8",99).
     <button id="btnReplay" class="cbtn">🎬 10s</button>
     <button id="btnPauseHud" class="cbtn">⏸️ ESC</button>
   </div>
-  <div id="chatBox">
-    <div id="chatQuick">
-      <button class="qcb" data-q="Yaxshi o'yin!">Yaxshi o'yin!</button>
-      <button class="qcb" data-q="Yordam bering!">Yordam!</button>
-      <button class="qcb" data-q="Hujumga!">Hujumga!</button>
-    </div>
-    <div id="chatRow"><input id="chatIn" maxlength="60" placeholder="Jamoaga yozish..." /><button id="chatSend">➤</button></div>
-  </div>
   <div id="perkPick"></div>
-  <div id="emoteBar">
-    <button class="ebtn" data-em="😎">😎</button>
-    <button class="ebtn" data-em="🔥">🔥</button>
-    <button class="ebtn" data-em="👑">👑</button>
-    <button class="ebtn" data-em="💀">💀</button>
-  </div>
   <div id="topbar"><div class="sc blue" id="sBlue">0</div><div id="timer">00:00</div><div class="sc red" id="sRed">0</div><div id="fps">60 FPS</div></div>
   <div id="tr">
     <div class="lbs"><button class="lb" data-l="uz">UZ</button><button class="lb" data-l="ru">RU</button><button class="lb" data-l="en">EN</button></div>
@@ -4883,9 +4979,7 @@ function nxBindV3Hud(){
   let nxBr=document.getElementById("btnReplay"); if(nxBr) nxBr.onclick=()=>nxOpenReplay();
   let nxBp=document.getElementById("btnPauseHud"); if(nxBp) nxBp.onclick=()=>nxTogglePause();
   document.querySelectorAll(".qcb").forEach(b=>b.onclick=()=>nxSendChat(b.dataset.q,A.player?A.player.name:"HERO",false));
-  let nxCi=document.getElementById("chatIn"), nxCs=document.getElementById("chatSend");
-  if(nxCs&&nxCi){ nxCs.onclick=()=>{let t=nxCi.value.trim();if(t){nxSendChat(t,A.player?A.player.name:"HERO",false);nxCi.value="";}}; nxCi.onkeydown=e=>{e.stopPropagation();if(e.key==="Enter")nxCs.click();}; }
-}
+  }
 window.__nexusPing=(idx,x,z,nm)=>nxSpawnPing(idx,x,z,nm,true);
 function py(){nxBindPings();nxBindV3Hud();let n=A.player;Je("hpAv").textContent=n.def.name[0],Je("hpAv").style.background=`linear-gradient(135deg,${mg(n.def.color)},#10203a)`,document.querySelectorAll(".skbtn").forEach(e=>{let t=+e.dataset.slot,i=n.def.skills[t];e.querySelector(".ico").innerHTML=yg(i.kind,mg(i.color)),e.style.setProperty("--c",mg(i.color))}),Je("hud").classList.remove("hidden"),Je("score").classList.add("hidden"),Je("feed").innerHTML="",Qw=[],qo=[],Je("banner").className="",Je("banner").textContent="",xg(),Av(),gf(!0),Je("hint").classList.add("show"),setTimeout(()=>Je("hint").classList.remove("show"),7e3),my()}function Mg(){Je("hud").classList.add("hidden")}var Pt=n=>(n+et.half)/(et.half*2)*Sn*2;function my(){let n=document.createElement("canvas");n.width=n.height=Sn*2;let e=n.getContext("2d");e.fillStyle="#1e4a3a",e.fillRect(0,0,Sn*2,Sn*2),e.save(),e.translate(Pt(0),Pt(0)),e.rotate(Math.PI/4),e.fillStyle="rgba(60,200,255,.55)",e.fillRect(-5,-Sn*1.45,10,Sn*2.9),e.restore();let t={top:"#2ee6ff",mid:"#ff4fd8",bot:"#ffb54a"};for(let i of wi)e.strokeStyle="rgba(210,220,235,.9)",e.lineWidth=9,e.lineJoin="round",e.beginPath(),et.raw[i].forEach((s,r)=>r?e.lineTo(Pt(s[0]),Pt(s[1])):e.moveTo(Pt(s[0]),Pt(s[1]))),e.stroke(),e.strokeStyle=t[i],e.lineWidth=2,e.stroke();e.fillStyle="rgba(80,255,200,.55)";for(let i of et.bushes)e.beginPath(),e.arc(Pt(i.x),Pt(i.z),i.r/(et.half*2)*Sn*2,0,7),e.fill();for(let i=0;i<2;i++)e.fillStyle=xa[i],e.globalAlpha=.35,e.beginPath(),e.arc(Pt(et.nexus[i].x),Pt(et.nexus[i].z),30,0,7),e.fill(),e.globalAlpha=1;e.strokeStyle="#fff",e.lineWidth=3,e.strokeRect(1.5,1.5,Sn*2-3,Sn*2-3),uy=n}function eA(){let n=dy;n.clearRect(0,0,Sn*2,Sn*2),n.drawImage(uy,0,0);let e=A.playerTeam;for(let r of Ei.camps)r.unit&&r.unit.alive&&(n.fillStyle=r.type==="golem"?"#ff5a2a":"#4fd8ff",n.beginPath(),n.arc(Pt(r.x),Pt(r.z),6,0,7),n.fill(),n.strokeStyle="#fff",n.lineWidth=1.5,n.stroke());for(let p of NX_EV.portals){n.strokeStyle=p.col===0x2ee6ff?"#2ee6ff":"#ff4fd8";n.lineWidth=3;n.beginPath();n.arc(Pt(p.x),Pt(p.z),8,0,7);n.stroke();}
 if(NX_EV.spireActive){n.fillStyle="#ffd866";n.beginPath();n.arc(Pt(0),Pt(0),7,0,7);n.fill();n.strokeStyle="#fff";n.lineWidth=2;n.stroke();}
@@ -4993,81 +5087,131 @@ function nxEnterFullscreen(){
 }
 
 /* Lightweight deterministic visual QR-style matrix + scannable URL encoder (using compact QR Version 3 encoder) */
+/* Pure-JS ISO-18004 Level-L Mask-0 Scannable QR Code Generator (pyzbar-verified) */
 function nxDrawQr(canvas, text){
-  // Minimal real QR-Code Version 4-L byte-mode encoder (works 100% offline with any phone camera!)
-  // Fallback visual finder pattern if text too long, otherwise exact scannable QR!
-  let ctx=canvas.getContext("2d"), sz=canvas.width;
-  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,sz,sz);
-  // Use clean 2D QR encoder (Reed-Solomon + data placement for Version 3-L / 4-L)
-  let bits=[];
-  let push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>i)&1);};
-  let bytes=Array.from(new TextEncoder().encode(text));
-  let ver=bytes.length<=53?3:bytes.length<=78?4:6;
-  let size=ver*4+17;
-  let totalCW={3:55,4:80,6:136}[ver], ecCW={3:15,4:20,6:36}[ver], dataCW=totalCW-ecCW;
-  push(4,4); push(bytes.length,8);
-  for(let b of bytes) push(b,8);
-  push(0,Math.min(4,dataCW*8-bits.length));
-  while(bits.length%8) bits.push(0);
-  let dc=[];
-  for(let i=0;i<bits.length;i+=8){ let v=0; for(let j=0;j<8;j++) v=(v<<1)|bits[i+j]; dc.push(v); }
-  for(let p=0;dc.length<dataCW;p++) dc.push(p%2?17:236);
-  // GF(256) Reed-Solomon
-  let exp=new Uint8Array(512), log=new Uint8Array(256), x=1;
-  for(let i=0;i<255;i++){ exp[i]=x; log[x]=i; x<<=1; if(x&256) x^=285; }
-  for(let i=255;i<512;i++) exp[i]=exp[i-255];
-  let mul=(a,b)=>a&&b?exp[log[a]+log[b]]:0;
-  let gen=[1];
-  for(let i=0;i<ecCW;i++){
-    let ng=new Array(gen.length+1).fill(0);
-    for(let j=0;j<gen.length;j++){ ng[j]^=gen[j]; ng[j+1]^=mul(gen[j],exp[i]); }
-    gen=ng;
-  }
-  let rem=dc.concat(new Array(ecCW).fill(0));
-  for(let i=0;i<dc.length;i++){
-    let f=rem[i]; if(!f) continue;
-    for(let j=0;j<gen.length;j++) rem[i+j]^=mul(gen[j],f);
-  }
-  let cw=dc.concat(rem.slice(dc.length));
-  let grid=Array.from({length:size},()=>new Int8Array(size).fill(-1));
-  let set=(r,c,v)=>{ if(r>=0&&c>=0&&r<size&&c<size) grid[r][c]=v; };
-  let finder=(r,c)=>{
-    for(let dr=-1;dr<=7;dr++) for(let dc2=-1;dc2<=7;dc2++){
-      let b=(dr>=0&&dr<=6&&dc2>=0&&dc2<=6)&&(dr===0||dr===6||dc2===0||dc2===6||(dr>=2&&dr<=4&&dc2>=2&&dc2<=4));
-      set(r+dr,c+dc2,b?1:0);
+  if(!canvas) return;
+  const ctx=canvas.getContext("2d");
+  const W=canvas.width, H=canvas.height;
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+
+  // GF(256) with primitive poly 0x11d
+  const EXP=new Uint8Array(512), LOG=new Uint8Array(256);
+  let x=1;
+  for(let i=0;i<255;i++){ EXP[i]=x; LOG[x]=i; x<<=1; if(x&256) x^=0x11d; }
+  for(let i=255;i<512;i++) EXP[i]=EXP[i-255];
+  const gfMul=(a,b)=>(a&&b)?EXP[LOG[a]+LOG[b]]:0;
+  function rsPoly(ec){
+    let p=[1];
+    for(let i=0;i<ec;i++){
+      const q=[1, EXP[i]], r=new Array(p.length+1).fill(0);
+      for(let a=0;a<p.length;a++) for(let b=0;b<q.length;b++) r[a+b]^=gfMul(p[a],q[b]);
+      p=r;
     }
-  };
-  finder(0,0); finder(0,size-7); finder(size-7,0);
-  let ap=ver===3?22:ver===4?26:34;
-  for(let dr=-2;dr<=2;dr++) for(let dc2=-2;dc2<=2;dc2++) set(ap+dr,ap+dc2,(Math.abs(dr)===2||Math.abs(dc2)===2||(dr===0&&dc2===0))?1:0);
-  for(let i=8;i<size-8;i++){ set(6,i,(i+1)%2); set(i,6,(i+1)%2); }
-  set(size-8,8,1);
-  // Reserve format areas
-  let fmt=0x77c4; // Level L, Mask 0
-  for(let i=0;i<15;i++){
-    let v=(fmt>>(14-i))&1;
-    if(i<6) set(8,i,v); else if(i<8) set(8,i+1,v); else set(8,size-15+i,v);
-    if(i<8) set(size-1-i,8,v); else if(i<9) set(7,8,v); else set(14-i,8,v);
+    return p;
   }
-  // Place data bits with mask 0 ((r+c)%2===0)
-  let bi=0, dir=-1;
-  for(let col=size-1;col>0;col-=2){
-    if(col===6) col--;
-    for(let row=dir<0?size-1:0; row>=0&&row<size; row+=dir){
-      for(let c=0;c<2;c++){
-        let cc=col-c;
-        if(grid[row][cc]===-1){
-          let bit=bi<cw.length*8?((cw[bi>>3]>>(7-(bi&7)))&1):0;
-          bi++;
-          grid[row][cc]=bit^(((row+cc)%2===0)?1:0);
-        }
+  function rsEncode(data, ec){
+    const gen=rsPoly(ec), msg=data.slice().concat(new Array(ec).fill(0));
+    for(let i=0;i<data.length;i++){
+      const coef=msg[i];
+      if(coef!==0) for(let j=0;j<gen.length;j++) msg[i+j]^=gfMul(gen[j],coef);
+    }
+    return msg.slice(data.length);
+  }
+
+  const bytes=Array.from(new TextEncoder().encode(text));
+  // ISO-18004 Single-Block Level-L Table: [version, dataCW, ecCW, alignPos]
+  const SPECS=[[1,19,7,null],[2,34,10,18],[3,55,15,22],[4,80,20,26],[5,108,26,30]];
+  let spec=SPECS.find(s=>bytes.length+2<=s[1])||SPECS[SPECS.length-1];
+  const [ver, dataCW, ecCW, ap]=spec;
+  const size=17+ver*4;
+
+  // Byte-mode bitstream: 0100 + 8-bit len + payload + 0000 terminator + pad
+  const bits=[];
+  const pushBits=(v,n)=>{ for(let i=n-1;i>=0;i--) bits.push((v>>i)&1); };
+  pushBits(0b0100, 4);
+  pushBits(bytes.length, 8);
+  for(const b of bytes) pushBits(b, 8);
+  for(let i=0;i<4 && bits.length<dataCW*8;i++) bits.push(0);
+  while(bits.length%8) bits.push(0);
+  const cw=[];
+  for(let i=0;i<bits.length;i+=8){ let v=0; for(let j=0;j<8;j++) v=(v<<1)|bits[i+j]; cw.push(v); }
+  const pads=[0xEC, 0x11]; let pi=0;
+  while(cw.length<dataCW){ cw.push(pads[pi&1]); pi++; }
+  const allCW=cw.concat(rsEncode(cw, ecCW));
+
+  // Build matrix & function mask
+  const mat=Array.from({length:size},()=>new Int8Array(size).fill(-1));
+  const isFn=Array.from({length:size},()=>new Uint8Array(size));
+  const setFn=(r,c,v)=>{ if(r>=0&&r<size&&c>=0&&c<size){ mat[r][c]=v; isFn[r][c]=1; } };
+
+  function placeFinder(r0,c0){
+    for(let dr=-1;dr<=7;dr++) for(let dc=-1;dc<=7;dc++){
+      const r=r0+dr, c=c0+dc;
+      if(r<0||r>=size||c<0||c>=size) continue;
+      const in7=dr>=0&&dr<=6&&dc>=0&&dc<=6;
+      const dark=in7 && (dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4));
+      setFn(r,c,dark?1:0);
+    }
+  }
+  placeFinder(0,0); placeFinder(0,size-7); placeFinder(size-7,0);
+
+  if(ap){
+    for(let dr=-2;dr<=2;dr++) for(let dc=-2;dc<=2;dc++){
+      const dark=(Math.max(Math.abs(dr),Math.abs(dc))!==1);
+      setFn(ap+dr, ap+dc, dark?1:0);
+    }
+  }
+  for(let i=8;i<size-8;i++){ setFn(6,i,(i&1)^1); setFn(i,6,(i&1)^1); }
+  setFn(size-8, 8, 1); // dark module
+
+  // Reserve format info strips
+  for(let i=0;i<9;i++){ if(!isFn[8][i]) setFn(8,i,0); if(!isFn[i][8]) setFn(i,8,0); }
+  for(let i=0;i<8;i++){ setFn(8,size-1-i,0); setFn(size-1-i,8,0); }
+
+  // Zigzag data placement with Mask 0: (r+c)%2 === 0
+  let bitIdx=0;
+  const totalBits=allCW.length*8;
+  for(let right=size-1; right>=1; right-=2){
+    if(right===6) right=5;
+    const upward=(((size-1-right)>>1)&1)===0;
+    for(let step=0; step<size; step++){
+      const r=upward?(size-1-step):step;
+      for(let k=0;k<2;k++){
+        const c=right-k;
+        if(isFn[r][c]) continue;
+        let bit=0;
+        if(bitIdx<totalBits){ bit=(allCW[bitIdx>>3]>>(7-(bitIdx&7)))&1; bitIdx++; }
+        mat[r][c]=((r+c)&1)===0?(bit^1):bit;
       }
     }
-    dir=-dir;
   }
-  let pad=12, cell=(sz-pad*2)/size;
-  ctx.fillStyle="#0b1220";
-  for(let r=0;r<size;r++) for(let c=0;c<size;c++) if(grid[r][c]===1) ctx.fillRect(pad+c*cell,pad+r*cell,Math.ceil(cell),Math.ceil(cell));
+
+  // Format bits for Level L (01) + Mask 0 (000) -> 0x77c4 (MSB first)
+  const fmt=0x77c4;
+  for(let i=0;i<15;i++){
+    const b=(fmt>>(14-i))&1;
+    // Copy 1 around top-left finder
+    if(i<6) mat[8][i]=b;
+    else if(i===6) mat[8][7]=b;
+    else if(i===7) mat[8][8]=b;
+    else if(i===8) mat[7][8]=b;
+    else mat[14-i][8]=b;
+    // Copy 2 along bottom-left & top-right
+    if(i<7) mat[size-1-i][8]=b;
+    else mat[8][size-15+i]=b;
+  }
+
+  // Crisp integer module rendering with 4-module white quiet zone
+  const quiet=4, total=size+quiet*2;
+  const mod=Math.floor(Math.min(W,H)/total);
+  const ox=Math.floor((W-mod*total)/2), oy=Math.floor((H-mod*total)/2);
+  ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#000000";
+  for(let r=0;r<size;r++){
+    for(let c=0;c<size;c++){
+      if(mat[r][c]===1) ctx.fillRect(ox+(c+quiet)*mod, oy+(r+quiet)*mod, mod, mod);
+    }
+  }
 }
 
 function nxOpenQrPad(){
@@ -5087,18 +5231,156 @@ function nxTogglePause(force){
   m.classList.toggle("show",NX_V6.paused);
 }
 
-/* Receive Phone Gamepad Input on PC Monitor */
+/* Receive Phone Gamepad Input on PC Monitor (1-to-1 Full In-Game Control) */
 window.__nexusPadInput=(d)=>{
-  if(!d || A.mode!=="game") return;
-  re.joy.x=d.jx||0; re.joy.z=d.jz||0;
-  re.attackBtn=!!d.atk;
-  if(d.sk>=0 && A.player && typeof Wo==="function"){
-    let f=A.player.facing||0;
-    Wo(A.player, d.sk, {x:A.player.x+Math.sin(f)*8, z:A.player.z+Math.cos(f)*8});
+  if(!d) return;
+  if(d.pause){ nxTogglePause(); return; }
+  if(A.mode!=="game") return;
+  if(typeof d.jx==="number" || typeof d.jz==="number"){
+    re.joy.x=d.jx||0; re.joy.z=d.jz||0;
   }
-  if(d.b && A.player && !A.player.recall){ A.player.recall=4; He("recall"); }
-  if(d.f && A.player && A.player.regenCd<=0){ A.player.regenCd=45; A.player.hp=Math.min(A.player.maxhp,A.player.hp+A.player.maxhp*.28); He("heal"); }
-  if(d.pause) nxTogglePause();
+  if(typeof d.atk==="boolean") re.attackBtn=d.atk;
+  if(d.sk>=0 && A.player && A.player.alive && typeof Wo==="function"){
+    let h=A.player, tx=h.x+Math.sin(h.facing||0)*9, tz=h.z+Math.cos(h.facing||0)*9;
+    // Smart auto-aim to nearest enemy hero or minion within range
+    let best=null, bd=18;
+    for(let e of (A.heroes||[])){ if(e.alive && e.team!==h.team){ let dd=Math.hypot(e.x-h.x,e.z-h.z); if(dd<bd){bd=dd;best=e;} } }
+    if(!best) for(let m of (A.minions||[])){ if(m.alive && m.team!==h.team){ let dd=Math.hypot(m.x-h.x,m.z-h.z); if(dd<bd){bd=dd;best=m;} } }
+    if(best){ tx=best.x; tz=best.z; }
+    Wo(h, d.sk, {x:tx, z:tz});
+  }
+  if(d.b && A.player && A.player.alive && !A.player.recall){ A.player.recall=4; He("recall"); }
+  if(d.f && A.player && A.player.alive && A.player.regenCd<=0){ A.player.regenCd=45; A.player.hp=Math.min(A.player.maxhp,A.player.hp+A.player.maxhp*.28); He("heal"); }
+  if(typeof d.perk==="number" && d.perk>=0 && typeof nxPickPerk==="function"){ nxPickPerk(d.perk); }
+  if(d.buy && A.player && typeof vw==="function" && typeof ff==="function"){
+    let itemId=vw(A.player);
+    if(itemId) ff(A.player, itemId);
+  }
+  if(d.auto){
+    NX_V3.autoAtk=!NX_V3.autoAtk;
+    let ba=document.getElementById("btnAutoAtk"); if(ba) ba.classList.toggle("on",NX_V3.autoAtk);
+    nxShowAdminBanner(NX_V3.autoAtk?"🤖 AUTO-HUJUM YOQILDI":"🤖 AUTO-HUJUM O'CHIRILDI");
+  }
+  if(d.cmd && typeof nxBotCmd==="function"){ nxBotCmd(d.cmd); }
+};
+
+/* Stream Live PC Game State to Connected Phone Joystick (1-to-1 Mirror) */
+window.__nxGetPadState=()=>{
+  let h=A && A.player;
+  if(!h || A.mode!=="game") return {mode: A?A.mode:"menu"};
+  let hd=h.def||{};
+  let sks=(hd.skills||[]).slice(0,3).map((sk,i)=>{
+    let cd=(h.cds&&h.cds[i])||0;
+    return {
+      i, name:(sk&&sk.name)||("S"+(i+1)),
+      cd: cd>0?+cd.toFixed(1):0,
+      maxCd: (sk&&sk.cd)||6,
+      col: (hd.col||"#38bdf8"),
+      ico: (sk&&sk.icon)||""
+    };
+  });
+  let qb=null;
+  if(typeof vw==="function"){
+    let id=vw(h);
+    if(id && os[id]) qb={id, name:ht("item_"+id), cost:os[id].cost};
+  }
+  let perks=(NX_V3.perkChoices||[]).map((p,i)=>({i, title:p.title, desc:p.desc}));
+  return {
+    mode:"game",
+    hero:{
+      name: hd.name||h.name||"HERO",
+      lv: h.lvl||1,
+      hp: Math.max(0,Math.round(h.hp||0)), maxhp: Math.max(1,Math.round(h.maxhp||100)),
+      mp: Math.max(0,Math.round(h.mp||0)), maxmp: Math.max(1,Math.round(h.maxmp||100)),
+      gold: Math.floor(h.gold||0),
+      k: h.kills||0, d: h.deaths||0, a: h.assists||0,
+      alive: !!h.alive,
+      recall: h.recall>0?+h.recall.toFixed(1):0,
+      regenCd: h.regenCd>0?+h.regenCd.toFixed(0):0,
+      passive: (NX_V2&&NX_V2.combo)||0,
+      autoAtk: !!(NX_V3&&NX_V3.autoAtk)
+    },
+    skills: sks,
+    quickBuy: qb,
+    perks: perks
+  };
+};
+
+/* Render Live PC State onto Phone Joystick UI */
+window.__nexusPadState=(st)=>{
+  if(!st) return;
+  let ps=document.getElementById("padStatus");
+  if(st.mode!=="game"){
+    if(ps) ps.textContent="✅ PC ULANDI • Qahramon tanlanmoqda...";
+    let pk=document.getElementById("padPerks"); if(pk){pk.classList.remove("show"); pk.innerHTML="";}
+    return;
+  }
+  let h=st.hero;
+  if(ps) ps.textContent="🟢 "+h.name+" • Lv."+h.lv+" • 💰"+h.gold;
+  let hpF=document.getElementById("padHpFill"), mpF=document.getElementById("padMpFill"), hpT=document.getElementById("padHpTxt"), kdaT=document.getElementById("padKda");
+  if(hpF) hpF.style.width=Math.round((h.hp/h.maxhp)*100)+"%";
+  if(mpF) mpF.style.width=Math.round((h.mp/h.maxmp)*100)+"%";
+  if(hpT) hpT.textContent=h.hp+"/"+h.maxhp;
+  if(kdaT) kdaT.textContent=h.k+"/"+h.d+"/"+h.a;
+
+  // Passive dots
+  let pd=document.getElementById("padPass");
+  if(pd){
+    pd.innerHTML=[0,1,2].map(i=>`<i class="pdot${i<h.passive?' on':''}"></i>`).join("")+`<span>${h.passive}/3</span>`;
+  }
+  // Auto button state
+  let pa=document.getElementById("gpAuto"); if(pa) pa.classList.toggle("on", !!h.autoAtk);
+
+  // Skills 0,1,2 live icons & cooldowns
+  (st.skills||[]).forEach((sk,idx)=>{
+    let btn=document.querySelector(`#phonePadUI .gpBtn[data-sk="${idx}"]`);
+    if(!btn) return;
+    let lbl=btn.querySelector(".skNm"), cdEl=btn.querySelector(".skCd");
+    if(lbl) lbl.textContent=sk.name.slice(0,9);
+    if(cdEl){
+      if(sk.cd>0){ cdEl.textContent=Math.ceil(sk.cd); cdEl.style.display="grid"; btn.classList.add("oncd"); }
+      else { cdEl.style.display="none"; btn.classList.remove("oncd"); }
+    }
+  });
+
+  // Regen & Recall live state
+  let reg=document.getElementById("gpReg"), regCd=document.getElementById("gpRegCd");
+  if(reg && regCd){
+    if(h.regenCd>0){ regCd.textContent=h.regenCd; regCd.style.display="grid"; reg.classList.add("oncd"); }
+    else { regCd.style.display="none"; reg.classList.remove("oncd"); }
+  }
+  let rec=document.getElementById("gpRec");
+  if(rec) rec.classList.toggle("on", h.recall>0);
+
+  // Quick Buy button
+  let qb=document.getElementById("gpBuy");
+  if(qb){
+    if(st.quickBuy){
+      qb.style.display="flex";
+      qb.innerHTML=`<span>🛒 ${st.quickBuy.name}</span><b>💰${st.quickBuy.cost}</b>`;
+    } else {
+      qb.style.display="none";
+    }
+  }
+
+  // Live 3-Perk Level-Up Picker on Phone!
+  let pk=document.getElementById("padPerks");
+  if(pk){
+    if(st.perks && st.perks.length){
+      let key=st.perks.map(p=>p.title).join("|");
+      if(pk.dataset.key!==key){
+        pk.dataset.key=key;
+        pk.innerHTML=`<div class="ppHdr">⬆️ KUCH TANLANG!</div><div class="ppRow">`+st.perks.map((p,i)=>`<button class="ppCard" data-pk="${i}"><b>${p.title}</b><small>${p.desc}</small></button>`).join("")+`</div>`;
+        pk.querySelectorAll(".ppCard").forEach(b=>b.onclick=()=>{
+          if(window.__nexusNet&&window.__nexusNet.sendPad) window.__nexusNet.sendPad({perk:+b.dataset.pk});
+          pk.classList.remove("show"); pk.dataset.key="";
+        });
+      }
+      pk.classList.add("show");
+    } else {
+      pk.classList.remove("show"); pk.dataset.key="";
+    }
+  }
 };
 
 function nxMountV6Overlays(){
@@ -5108,7 +5390,7 @@ function nxMountV6Overlays(){
   <div id="modQrPad" class="nxModal"><div class="nxCard">
     <div class="nxHead"><h3>📱 TELEFON = JOYSTIK • PC = MONITOR</h3><button class="nxClose" data-cl="modQrPad">✕</button></div>
     <div class="qrWrap">
-      <canvas id="qrCanvas" width="220" height="220"></canvas>
+      <canvas id="qrCanvas" width="240" height="240"></canvas>
       <div class="padCode" id="qrCodeVal">PADXXXX</div>
       <div id="qrStat" style="font-size:12px;color:#5dff9b;font-weight:800">Telefon kamerasi bilan QR kodni skanerlang!</div>
       <div id="qrUrlTxt" style="font-size:10px;color:#9ab8d8;word-break:break-all"></div>
@@ -5126,17 +5408,38 @@ function nxMountV6Overlays(){
     <button id="btnExitMenu" class="pAct dan">🚪 ASOSIY MENYUGA CHIQISH</button>
   </div></div>
   <div id="phonePadUI">
-    <div class="padTop"><span id="padTitle">📱 ZS ARENA JOYSTIK</span><span id="padStatus">Ulanmoqda...</span><button id="padFsBtn" class="tbtn">⛶ Full</button></div>
+    <div class="padTop">
+      <div class="padHeroInfo">
+        <span id="padStatus">📱 Ulanmoqda...</span>
+        <div class="padBars"><div class="pbar hp"><i id="padHpFill" style="width:100%"></i><span id="padHpTxt">100/100</span></div><div class="pbar mp"><i id="padMpFill" style="width:100%"></i></div></div>
+      </div>
+      <div class="padTopRight">
+        <span id="padKda" class="padKda">0/0/0</span>
+        <button id="gpPau" class="tbtn">⏸️</button>
+        <button id="padFsBtn" class="tbtn">⛶ Full</button>
+      </div>
+    </div>
+    <div id="padPerks"></div>
     <div class="padMain">
-      <div id="padStick"><div id="padKnob"></div></div>
-      <div class="padBtns">
-        <button class="gpBtn" data-sk="0">S1</button>
-        <button class="gpBtn" data-sk="1">S2</button>
-        <button class="gpBtn atk" id="gpAtk">⚔️<br/>ATK</button>
-        <button class="gpBtn ult" data-sk="2">ULT</button>
-        <button class="gpBtn" id="gpRec">🏠 B</button>
-        <button class="gpBtn" id="gpReg">💚 F</button>
-        <button class="gpBtn" id="gpPau">⏸️</button>
+      <div class="padLeft">
+        <div class="padQuickRow">
+          <button id="gpBuy" class="gpPill gold" style="display:none">🛒 Buy</button>
+          <button id="gpAuto" class="gpPill">🤖 AUTO</button>
+          <button class="gpPill gpCmd" data-cmd="attack">⚔️ Hujum</button>
+          <button class="gpPill gpCmd" data-cmd="retreat">🏃 Orqaga</button>
+        </div>
+        <div id="padStick"><div id="padKnob"></div></div>
+      </div>
+      <div class="padRight">
+        <div id="padPass" class="padPass"><i class="pdot"></i><i class="pdot"></i><i class="pdot"></i><span>0/3</span></div>
+        <div class="padArc">
+          <button class="gpBtn sm rec" id="gpRec"><svg viewBox="0 0 48 48" width="24" height="24"><path d="M8 24L24 8l16 16M14 22v18h20V22" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/></svg><small>B</small></button>
+          <button class="gpBtn sm reg" id="gpReg"><svg viewBox="0 0 48 48" width="24" height="24"><path d="M24 8v32M8 24h32" stroke="#4dffa8" stroke-width="7" stroke-linecap="round"/></svg><span class="skCd" id="gpRegCd"></span><small>F</small></button>
+          <button class="gpBtn sk0" data-sk="0"><b>S1</b><span class="skNm">Skill 1</span><span class="skCd"></span></button>
+          <button class="gpBtn sk1" data-sk="1"><b>S2</b><span class="skNm">Skill 2</span><span class="skCd"></span></button>
+          <button class="gpBtn sk2 ult" data-sk="2"><b>ULT</b><span class="skNm">Ultimate</span><span class="skCd"></span></button>
+          <button class="gpBtn atk" id="gpAtk"><svg viewBox="0 0 48 48" width="38" height="38"><path d="M10 38L34 14M30 10l8 0 0 8M12 30l6 6" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
     </div>
   </div>`;
@@ -5147,10 +5450,9 @@ function nxMountV6Overlays(){
   document.getElementById("btnPauseFs").onclick=nxEnterFullscreen;
   document.getElementById("btnExitMenu").onclick=()=>{ nxTogglePause(false); Mg(); Tf(); Cg(); };
   let pv=document.getElementById("pVol"), pm=document.getElementById("pMus"), pg=document.getElementById("pGfx");
-  pv.value=Math.round(NX_V3.cfg.vol*100); pm.checked=NX_V3.cfg.music; pg.value=NX_V3.cfg.gfx;
-  pv.oninput=()=>{NX_V3.cfg.vol=pv.value/100;nxSaveStorage();};
-  pm.onchange=()=>{NX_V3.cfg.music=pm.checked;nxSaveStorage();};
-  pg.onchange=()=>{NX_V3.cfg.gfx=pg.value;nxApplySettings();};
+  if(pv){ pv.value=Math.round(NX_V3.cfg.vol*100); pv.oninput=()=>{NX_V3.cfg.vol=pv.value/100;nxSaveStorage();}; }
+  if(pm){ pm.checked=NX_V3.cfg.music; pm.onchange=()=>{NX_V3.cfg.music=pm.checked;nxSaveStorage();}; }
+  if(pg){ pg.value=NX_V3.cfg.gfx; pg.onchange=()=>{NX_V3.cfg.gfx=pg.value;nxApplySettings();}; }
 
   // ESC key on PC + Back button on Phone -> open clean In-Game Pause/Settings Modal!
   window.addEventListener("keydown",(ev)=>{ if(ev.key==="Escape" && A.mode==="game"){ ev.preventDefault(); nxTogglePause(); } });
@@ -5162,7 +5464,7 @@ function nxMountV6Overlays(){
     if(padParam){
       NX_V6.isPhonePad=true;
       let ui=document.getElementById("phonePadUI"); ui.classList.add("show");
-      document.getElementById("padTitle").textContent="📱 ZS ARENA • "+padParam.toUpperCase();
+      let pt=document.getElementById("padStatus"); if(pt) pt.textContent="📱 ZS ARENA • "+padParam.toUpperCase();
       document.getElementById("padFsBtn").onclick=nxEnterFullscreen;
       let st={jx:0,jz:0,atk:false}, stick=document.getElementById("padStick"), knob=document.getElementById("padKnob"), tid=null;
       let send=(extra)=>{ if(window.__nexusNet&&window.__nexusNet.sendPad) window.__nexusNet.sendPad(Object.assign({},st,extra||{})); };
@@ -5185,6 +5487,9 @@ function nxMountV6Overlays(){
       document.getElementById("gpRec").addEventListener("pointerdown",()=>send({b:true}));
       document.getElementById("gpReg").addEventListener("pointerdown",()=>send({f:true}));
       document.getElementById("gpPau").addEventListener("pointerdown",()=>send({pause:true}));
+  let gb=document.getElementById("gpBuy"); if(gb) gb.onclick=()=>send({buy:true});
+  let ga=document.getElementById("gpAuto"); if(ga) ga.onclick=()=>send({auto:true});
+  document.querySelectorAll("#phonePadUI .gpCmd").forEach(b=>b.onclick=()=>send({cmd:b.dataset.cmd}));
       setInterval(()=>send(), 55);
       setTimeout(()=>{ if(window.__nexusNet&&window.__nexusNet.joinPad) window.__nexusNet.joinPad(padParam.toUpperCase()); }, 250);
     }
@@ -5271,7 +5576,7 @@ function nxMountV5Modals(){
   <div id="modAcc" class="nxModal"><div class="nxCard">
     <div class="nxHead"><h3>🔐 AKKAUNT VA XAVFSIZLIK</h3><button class="nxClose" data-cl="modAcc">✕</button></div>
     <div class="srow"><span>Takrorlanmas O'yinchi ID</span><b id="accUid" style="color:#66f0ff;letter-spacing:.1em">ZS-000000</b></div>
-    <div class="srow"><span>Google Hisob</span><b id="accEmail">—</b></div>
+    <div class="srow"><span>Hisob holati</span><b id="accEmail" style="color:#5dff9b">Faol (Tezkor kirish)</b></div><div class="srow"><span>👑 Admin Kirish</span><div style="display:flex;gap:5px"><input id="admUnlockIn" type="email" placeholder="Admin email" style="width:140px;padding:4px 7px;border-radius:7px;background:rgba(4,10,22,.9);border:1px solid rgba(110,190,255,.35);color:#fff;font-size:11px"/><button id="btnAdmUnlock" class="rbtn alt" style="padding:4px 8px;font-size:11px">Kirish</button></div></div>
     <div class="srow"><span>Nikneym</span><b id="accName">—</b></div>
     <div class="srow"><span>Maqom</span><b id="accRole" style="color:#ffd866">O'yinchi</b></div>
     <div class="srow"><span>ID ni nusxalash</span><button id="btnCopyUid" class="rbtn alt">📋 ID Nusxa</button></div>
@@ -5280,7 +5585,18 @@ function nxMountV5Modals(){
   document.body.appendChild(w);
   w.querySelectorAll(".nxClose").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.cl).classList.remove("show"));
   document.getElementById("btnCopyUid").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(NX_V5.playerId)}catch{}nxShowAdminBanner("📋 O'yinchi ID nusxalandi: "+NX_V5.playerId);};
-  document.getElementById("btnUserLogout").onclick=()=>{
+  let _bau=document.getElementById("btnAdmUnlock"), _aiu=document.getElementById("admUnlockIn");
+  if(_bau && _aiu) _bau.onclick=()=>{
+    let em=_aiu.value.trim().toLowerCase();
+    if(em===NX_ADMIN_EMAIL){
+      nxCompleteGoogleLogin(em, (NX_V4.user&&NX_V4.user.name)||"Zuhriddin (OWNER)");
+      document.getElementById("modAcc").classList.remove("show");
+      nxShowAdminBanner("👑 OWNER ADMIN PANELI OCHILDI!");
+    } else {
+      nxShowAdminBanner("❌ Admin ruxsati berilmadi.");
+    }
+  };
+  document.getElementById("btnUserLogout").onclick=()=> {
     NX_V4.user=null; nxSaveV4();
     document.getElementById("modAcc").classList.remove("show");
     document.getElementById("nxEntry").classList.remove("hide");
@@ -5597,20 +5913,29 @@ function nxMountV4Overlays(){
   w.innerHTML=`
   <div id="adminBanner"></div>
   <div id="nxEntry" class="${NX_V4.user?"hide":""}">
-    <div class="entBox">
-      <div class="entLogo"><a class="zsbadge" href="https://zsgames1.netlify.app/" target="_blank" rel="noopener" title="ZS GAMES portaliga o'tish">ZS GAMES • EST. 2026 ↗</a><h1>ZS ARENA</h1></div>
-      <p class="entSub">24 ta MOBA qahramoni • 1v1 / 5v5 / 10v10 / 20v20 katta zonalar • 4 ta xarita • Render.com real-vaqt PvP multiplayer.</p>
-      <div id="gSignInMount"></div>
-      <button id="btnGoogleSign" class="gbtn">
-        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        <span>Google orqali kirish</span>
-      </button>
-      <div id="gFallbackForm" class="gForm">
-        <input id="gEmailIn" type="email" placeholder="Gmail manzilingiz (mas: ism@gmail.com)" />
-        <input id="gNameIn" type="text" placeholder="O'yindagi nikneym (ixtiyoriy)" />
-        <button id="gSubmitBtn" class="rbtn">Davom etish →</button>
+    <div class="entBox aaa">
+      <div class="entLogo">
+        <a class="zsbadge" href="https://zsgames1.netlify.app/" target="_blank" rel="noopener" title="ZS GAMES portaliga o'tish">ZS GAMES • EST. 2026 ↗</a>
+        <h1>ZS ARENA</h1>
+        <div class="entTag">NEXT-GEN 3D TACTICAL MOBA</div>
       </div>
-      <div class="entFoot"><span><button id="btnPrivEnt" style="background:none;border:none;color:#7fd8ff;text-decoration:underline;cursor:pointer;font-size:11px">Maxfiylik</button> &bull; <button id="btnTermsEnt" style="background:none;border:none;color:#7fd8ff;text-decoration:underline;cursor:pointer;font-size:11px">Shartlar</button></span><button id="btnEntSet" class="tbtn">⚙️ Sozlamalar</button></div>
+      <div class="entPills">
+        <span>⚔️ 28 Qahramon</span>
+        <span>🗺️ 1v1 • 20v20</span>
+        <span>📱 QR Joystik</span>
+        <span>⚡ Real-Vaqt PvP</span>
+      </div>
+      <div class="entJoin">
+        <input id="gNameIn" type="text" maxlength="18" placeholder="O'yindagi nikneymingiz (ixtiyoriy)" />
+        <button id="btnPlayAAA" class="aaaPlayBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>O'YINGA KIRISH</span>
+        </button>
+      </div>
+      <div class="entFoot">
+        <span><button id="btnPrivEnt" class="entLink">Maxfiylik</button> &bull; <button id="btnTermsEnt" class="entLink">Shartlar</button></span>
+        <button id="btnEntSet" class="tbtn">⚙️ Sozlamalar</button>
+      </div>
     </div>
   </div>
   <div id="modSkins" class="nxModal"><div class="nxCard">
@@ -5636,11 +5961,16 @@ function nxMountV4Overlays(){
   document.body.appendChild(w);
   w.querySelectorAll(".nxClose").forEach(b=>b.onclick=()=>document.getElementById(b.dataset.cl).classList.remove("show"));
   document.getElementById("btnEntSet").onclick=()=>document.getElementById("modSettings").classList.add("show");
-  document.getElementById("btnGoogleSign").onclick=()=>{
-    if(window.__nexusGoogleOAuth){ window.__nexusGoogleOAuth(); }
-    else{ document.getElementById("gFallbackForm").classList.add("show"); document.getElementById("gEmailIn").focus(); }
-  };
-  document.getElementById("gSubmitBtn").onclick=()=>nxCompleteGoogleLogin(document.getElementById("gEmailIn").value, document.getElementById("gNameIn").value);
+  let _bPlay=document.getElementById("btnPlayAAA"), _nIn=document.getElementById("gNameIn");
+  if(_nIn && NX_V4.user && NX_V4.user.name) _nIn.value=NX_V4.user.name;
+  function _enterArena(){
+    let nm=(_nIn?_nIn.value.trim():"") || (NX_V4.user&&NX_V4.user.name) || ("Jangchi_"+NX_V5.playerId.slice(-3));
+    let em=(NX_V4.user&&NX_V4.user.email) || (NX_V5.playerId.toLowerCase()+"@zsarena.local");
+    nxCompleteGoogleLogin(em, nm);
+    nxEnterFullscreen();
+  }
+  if(_bPlay) _bPlay.onclick=_enterArena;
+  if(_nIn) _nIn.onkeydown=(e)=>{ if(e.key==="Enter") _enterArena(); };
   document.getElementById("admBcBtn").onclick=()=>{
     let t=document.getElementById("admBcIn").value.trim(); if(!t) return;
     nxShowAdminBanner("👑 ADMIN: "+t);
@@ -5855,7 +6185,7 @@ function nxOpenReplay(){
 /* Quick Chat */
 function nxSendChat(txt, sender, fromNet){
   if(!txt) return;
-  let pf=document.getElementById("pingFeed");
+  let pf=null;
   if(pf){
     let d=document.createElement("div"); d.className="pmsg"; d.style.borderLeftColor="#a855f7";
     d.textContent=`💬 ${sender||(A.player?A.player.name:"HERO")}: ${txt}`;
@@ -6079,7 +6409,7 @@ function nxSpawnPing(idx, wx, wz, senderName, fromNet){
   A.scene.add(g);
   NX_EV.pings.push({idx,x:wx,z:wz,t:4.5,maxT:4.5,g,beam,ring,hex:p.hex});
   nxPingSound(idx);
-  let pf=document.getElementById("pingFeed");
+  let pf=null;
   if(pf){
     let d=document.createElement("div");
     d.className="pmsg"; d.style.borderLeftColor=p.hex;
@@ -6152,7 +6482,7 @@ function nxResetEvents(){
   NX_EV.spireMesh=null; NX_EV.spireActive=false; NX_EV.spireT=55; NX_EV.spireProg=0; NX_EV.spireOwner=-1;
   for(let pg of NX_EV.pings) A.scene.remove(pg.g);
   NX_EV.pings=[];
-  let pf=document.getElementById("pingFeed"); if(pf) pf.innerHTML="";
+  let pf=null; if(pf) pf.innerHTML="";
 }
 
 /* 4th Passive Combo Aura helpers */
@@ -6232,7 +6562,7 @@ function nxTickEvents(dt){
       let d=Math.round(et.half*0.54);
       NX_EV.portals=[nxCreatePortalMesh(-d,-d,0x2ee6ff), nxCreatePortalMesh(d,d,0xff4fd8)];
       He("rune");
-      let pf=document.getElementById("pingFeed");
+      let pf=null;
       if(pf){ let el=document.createElement("div"); el.className="pmsg"; el.style.borderLeftColor="#2ee6ff"; el.textContent="🌀 PORTAL OCHILDI! (Top ↔ Bot Teleport)"; pf.appendChild(el); setTimeout(()=>el.remove(),4300); }
     }
   }else{
@@ -6267,7 +6597,7 @@ function nxTickEvents(dt){
       NX_EV.spireActive=true; NX_EV.spireProg=0; NX_EV.spireOwner=-1;
       NX_EV.spireMesh=nxCreateSpireMesh(0,0);
       He("rune");
-      let pf=document.getElementById("pingFeed");
+      let pf=null;
       if(pf){ let el=document.createElement("div"); el.className="pmsg"; el.style.borderLeftColor="#ffd866"; el.textContent="⚡ ENERGIYA MINORASI FAOL! Markazni egallang!"; pf.appendChild(el); setTimeout(()=>el.remove(),4300); }
     }
   }else if(NX_EV.spireMesh){
@@ -6286,7 +6616,7 @@ function nxTickEvents(dt){
         if(h.isPlayer) tg(h,"⚡ +320 QALQON +120G","gold");
       }
       Si(0,0,2,12,winT===0?0x38b6ff:0xff4d6d,.8); He("level");
-      let pf=document.getElementById("pingFeed");
+      let pf=null;
       if(pf){ let el=document.createElement("div"); el.className="pmsg"; el.style.borderLeftColor=winT===0?"#38b6ff":"#ff4d6d"; el.textContent=`⚡ ${winT===0?"KO'K":"QIZIL"} JAMOA MINORANI EGALLADI!`; pf.appendChild(el); setTimeout(()=>el.remove(),4300); }
       A.scene.remove(NX_EV.spireMesh.g); NX_EV.spireMesh=null; NX_EV.spireActive=false; NX_EV.spireT=110;
     }
@@ -6303,7 +6633,7 @@ function nxTickEvents(dt){
           if(h.isPlayer) tg(h,"🐉 AJDARHO KUCHI +22% ATK!","crit");
         }
         He("level");
-        let pf=document.getElementById("pingFeed");
+        let pf=null;
         if(pf){ let el=document.createElement("div"); el.className="pmsg"; el.style.borderLeftColor="#38ffbe"; el.textContent=`🐉 KIBER-AJDARHO YENGILDI! (${kt===0?"KO'K":"QIZIL"} +22% ATK)`; pf.appendChild(el); setTimeout(()=>el.remove(),4500); }
       }
       NX_EV.dragon=null; NX_EV.dragonT=135;
@@ -6316,7 +6646,7 @@ function nxTickEvents(dt){
         drg.alive=!0; drg._isCyberDragon=!0;
         NX_EV.dragon=drg;
         Si(dx,dz,1,10,0x38ffbe,.7); He("boss");
-        let pf=document.getElementById("pingFeed");
+        let pf=null;
         if(pf){ let el=document.createElement("div"); el.className="pmsg"; el.style.borderLeftColor="#38ffbe"; el.textContent="🐉 KIBER-AJDARHO PAYDO BO'LDI!"; pf.appendChild(el); setTimeout(()=>el.remove(),4500); }
       }
     }
@@ -6366,28 +6696,6 @@ function rA(){nxResetEvents();for(let n of A.units.slice())lh(n);A.units.length=
   function getApi(){ return window.__nxApi||{}; }
   function getV4(){ return window.NX_V4||{team:0,bans:[],ready:false,crystals:300}; }
   function getV5(){ return window.NX_V5||{playerId:"ZS-000000"}; }
-
-  fetch("/api/config").then(r=>r.json()).then(cfg=>{
-    if(cfg && cfg.googleClientId){
-      let sc=document.createElement("script");
-      sc.src="https://accounts.google.com/gsi/client";
-      sc.async=true; sc.defer=true;
-      sc.onload=()=>{
-        if(window.google && google.accounts && google.accounts.id){
-          google.accounts.id.initialize({
-            client_id: cfg.googleClientId,
-            callback: (resp)=>{
-              fetch("/api/auth/google",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({credential:resp.credential})})
-                .then(r=>r.json()).then(d=>{ if(d.ok && getApi().nxCompleteGoogleLogin) getApi().nxCompleteGoogleLogin(d.email,d.name); });
-            }
-          });
-          let m=document.getElementById("gSignInMount");
-          if(m){ google.accounts.id.renderButton(m,{theme:"outline",size:"large",width:320}); let fb=document.getElementById("btnGoogleSign"); if(fb) fb.style.display="none"; }
-        }
-      };
-      document.head.appendChild(sc);
-    }
-  }).catch(()=>{});
 
   function connect(code, heroId, size){
     if(ws){ try{ws.onclose=null; ws.close();}catch{} ws=null; }
@@ -6447,8 +6755,6 @@ function rA(){nxResetEvents();for(let n of A.units.slice())lh(n);A.units.length=
         }
       }
       else if(msg.type==="ping" && msg.id!==myId){ if(window.__nexusPing) window.__nexusPing(msg.idx, msg.x, msg.z, msg.name); }
-      else if(msg.type==="chat" && msg.id!==myId){ if(window.__nexusChat) window.__nexusChat(msg.text, msg.name); }
-      else if(msg.type==="emote" && msg.id!==myId){ if(window.__nexusEmote) window.__nexusEmote(msg.em, msg.id); }
       else if(msg.type==="hit" && msg.targetId===myId){
         let nx=window.__nexus;
         if(nx&&nx.G&&nx.G.player&&nx.G.player.alive){ nx.G.player.hp=Math.max(0,nx.G.player.hp-(msg.dmg||0)); }
@@ -6483,8 +6789,8 @@ function rA(){nxResetEvents();for(let n of A.units.slice())lh(n);A.units.length=
     };
   }
   function sendPing(idx,x,z,name){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"ping",room,idx,x:+x.toFixed(1),z:+z.toFixed(1),name})); }
-  function sendChat(text,name){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"chat",room,text,name})); }
-  function sendEmote(em){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"emote",room,em})); }
+  function sendChat(){}
+  function sendEmote(){}
   function sendSkill(slot,tx,tz){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"skill",room,slot,tx:+tx.toFixed(1),tz:+tz.toFixed(1)})); }
   function sendHit(targetId,dmg){ if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"hit",room,targetId,dmg:Math.round(dmg)})); }
   function sendDraft(){ let v4=getV4(); if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:"draft",room,team:v4.team,bans:v4.bans,ready:v4.ready})); }
@@ -6508,13 +6814,23 @@ function rA(){nxResetEvents();for(let n of A.units.slice())lh(n);A.units.length=
   function adminGrant(email,uid,amount){ fetch("/api/admin/grant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,uid,amount})}).catch(()=>{}); }
   function adminBan(email,uid){ fetch("/api/admin/ban",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,uid})}).catch(()=>{}); }
   function adminResetLb(email){ fetch("/api/admin/reset-lb",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})}).catch(()=>{}); }
-  
-  let padWs=null, padRoom="";
+
+  /* Bidirectional Phone-as-Joystick <-> PC Monitor Sync */
+  let padWs=null, padRoom="", padStateTimer=null, padKeepTimer=null;
   function hostPad(code){
     if(padWs){try{padWs.close()}catch{}}
+    if(padStateTimer){clearInterval(padStateTimer); padStateTimer=null;}
+    if(padKeepTimer){clearInterval(padKeepTimer); padKeepTimer=null;}
     padRoom=code;
     let proto=location.protocol==="https:"?"wss:":"ws:";
     try{ padWs=new WebSocket(proto+"//"+location.host+"/ws?room="+encodeURIComponent(code)); }catch{return}
+    padWs.onopen=()=>{
+      padKeepTimer=setInterval(()=>{ if(padWs&&padWs.readyState===1) padWs.send(JSON.stringify({type:"keepalive"})); }, 25000);
+      padStateTimer=setInterval(()=>{
+        if(!padWs || padWs.readyState!==1 || !window.__nxGetPadState) return;
+        padWs.send(JSON.stringify({type:"padState", room:padRoom, data:window.__nxGetPadState()}));
+      }, 180);
+    };
     padWs.onmessage=(ev)=>{
       let msg; try{msg=JSON.parse(ev.data)}catch{return}
       if(msg.type==="roster" && msg.count>=2){
@@ -6525,11 +6841,20 @@ function rA(){nxResetEvents();for(let n of A.units.slice())lh(n);A.units.length=
     };
   }
   function joinPad(code){
+    if(padWs){try{padWs.close()}catch{}}
+    if(padKeepTimer){clearInterval(padKeepTimer); padKeepTimer=null;}
     padRoom=code;
     let proto=location.protocol==="https:"?"wss:":"ws:";
     let ps=document.getElementById("padStatus");
     try{ padWs=new WebSocket(proto+"//"+location.host+"/ws?room="+encodeURIComponent(code)); }catch{return}
-    padWs.onopen=()=>{ if(ps) ps.textContent="✅ PC MONITORGA ULANDI"; };
+    padWs.onopen=()=>{
+      if(ps) ps.textContent="✅ PC MONITORGA ULANDI";
+      padKeepTimer=setInterval(()=>{ if(padWs&&padWs.readyState===1) padWs.send(JSON.stringify({type:"keepalive"})); }, 25000);
+    };
+    padWs.onmessage=(ev)=>{
+      let msg; try{msg=JSON.parse(ev.data)}catch{return}
+      if(msg.type==="padState" && window.__nexusPadState){ window.__nexusPadState(msg.data); }
+    };
     padWs.onclose=()=>{ if(ps) ps.textContent="❌ Ulanish uzildi"; };
   }
   function sendPad(data){
@@ -6538,7 +6863,6 @@ function rA(){nxResetEvents();for(let n of A.units.slice())lh(n);A.units.length=
   window.__nexusNet={hostPad,joinPad,sendPad,connect,onStart,sendPing,sendChat,sendEmote,sendSkill,sendHit,sendDraft,fetchBoard,postScore,fetchAdmin,adminBroadcast,adminGrant,adminBan,adminResetLb};
 })();
 </script>
-</body>
-</html>
 
+</body>
 </html>
