@@ -136,7 +136,7 @@ wss.on('connection', (ws, req) => {
       broadcast(roomCode, { type: 'draft', bans: msg.bans || [], allReady });
       return;
     }
-    if (['state', 'start', 'join', 'ping', 'chat', 'emote', 'skill', 'hit'].includes(msg.type)) {
+    if (['state', 'start', 'join', 'ping', 'chat', 'emote', 'skill', 'hit', 'pad'].includes(msg.type)) {
       broadcast(roomCode, msg, ws);
     }
   });
